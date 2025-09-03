@@ -1,0 +1,23 @@
+clc; clear; close all;
+
+% Read an image
+img = imread('cameraman.tif');   % you can replace with your own image
+figure, imshow(img), title('Original Image');
+
+% Convert to grayscale if needed
+if size(img,3) == 3
+    img = rgb2gray(img);
+end
+
+% Extract HOG features
+[featureVector, hogVisualization] = extractHOGFeatures(img);
+
+% Show HOG Visualization
+figure;
+imshow(img); 
+hold on;
+plot(hogVisualization);
+title('HOG Feature Visualization');
+
+% Display feature vector size
+disp(['Length of HOG feature vector: ', num2str(length(featureVector))]);
